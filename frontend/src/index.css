@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#0b0f19] text-slate-100 font-sans antialiased selection:bg-primary-500 selection:text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-[#0b0f19];
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-800 rounded-full hover:bg-slate-700 transition-colors;
+  }
+}
+
+.glass {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.transition-all-custom {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.font-ar {
+  font-family: 'Cairo', 'Outfit', sans-serif;
+}
+
+/* خلفية أيقونات الطعام — صفحة المنيو */
+.menu-food-icons-bg {
+  background: linear-gradient(
+    165deg,
+    #0f0d0a 0%,
+    color-mix(in srgb, var(--menu-accent, #d97706) 4%, #12100d) 45%,
+    #0f0d0a 100%
+  );
+}
+
+.menu-food-icons-bg__item {
+  position: absolute;
+  animation: menu-food-icon-float var(--icon-duration, 22s) ease-in-out infinite;
+  animation-delay: var(--icon-delay, 0s);
+  will-change: transform;
+}
+
+.menu-food-icons-bg__icon {
+  color: var(--menu-accent, #d97706);
+  opacity: 0.09;
+}
+
+.menu-food-icons-bg__fade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, transparent 20%, #0f0d0a 78%);
+  opacity: 0.92;
+}
+
+@keyframes menu-food-icon-float {
+  0%, 100% {
+    transform: translateY(0) rotate(var(--icon-rotate, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(calc(var(--icon-rotate, 0deg) + 6deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-food-icons-bg__item {
+    animation: none;
+  }
+}

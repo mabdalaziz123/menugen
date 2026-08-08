@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MenuGen | Transform Your Restaurant with Digital Menus</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#831ada",
+                    "surface-container-low": "#f2f3ff",
+                    "on-tertiary-fixed": "#3f001c",
+                    "outline": "#8d7168",
+                    "on-surface": "#131b2e",
+                    "surface-tint": "#ab3500",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-subtle": "#f5f3ff",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#594139",
+                    "surface-bright": "#faf8ff",
+                    "outline-variant": "#e1bfb5",
+                    "on-primary-fixed": "#390c00",
+                    "surface-dim": "#d2d9f4",
+                    "on-secondary-fixed-variant": "#6800b4",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#eaedff",
+                    "surface-container-highest": "#dae2fd",
+                    "appetite-orange": "#ff6b35",
+                    "primary-fixed-dim": "#ffb59d",
+                    "tertiary": "#ba0060",
+                    "tertiary-fixed-dim": "#ffb1c7",
+                    "hospitality-purple": "#9333ea",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "on-background": "#131b2e",
+                    "primary-container": "#ff6b35",
+                    "secondary-fixed": "#f0dbff",
+                    "primary": "#ab3500",
+                    "secondary-fixed-dim": "#ddb8ff",
+                    "primary-fixed": "#ffdbd0",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#ffd9e2",
+                    "on-primary-container": "#5f1900",
+                    "surface-container-high": "#e2e7ff",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface": "#faf8ff",
+                    "inverse-surface": "#283044",
+                    "background": "#faf8ff",
+                    "surface-variant": "#dae2fd",
+                    "inverse-primary": "#ffb59d",
+                    "on-primary-fixed-variant": "#832600",
+                    "tertiary-container": "#ff609b",
+                    "on-tertiary-fixed-variant": "#8e0048",
+                    "accent-pink": "#db2777",
+                    "on-secondary-fixed": "#2c0051",
+                    "secondary-container": "#9e41f5",
+                    "on-tertiary-container": "#670032",
+                    "on-secondary-container": "#fffbff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-padding-desktop": "120px",
+                    "section-padding-mobile": "64px",
+                    "base": "8px",
+                    "container-max": "1280px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .nav-link-active {
+            font-weight: 700;
+            border-bottom: 2px solid #ab3500;
+        }
+        .luxury-shadow {
+            box-shadow: 0 10px 40px -10px rgba(19, 27, 46, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center h-20 px-gutter max-w-container-max mx-auto">
+<div class="text-headline-md font-headline-md font-bold text-appetite-orange">مينو جين</div>
+<!-- Desktop Links -->
+<div class="hidden md:flex items-center space-gap-8 gap-8">
+<a class="text-primary font-bold border-b-2 border-primary py-1 font-label-bold text-label-bold" href="#">المميزات</a>
+<a class="text-on-surface hover:text-appetite-orange transition-colors duration-200 font-label-bold text-label-bold" href="#">الأسعار</a>
+<a class="text-on-surface hover:text-appetite-orange transition-colors duration-200 font-label-bold text-label-bold" href="#">تسجيل الدخول</a>
+<button class="bg-primary-container text-on-primary px-6 py-3 rounded-lg font-bold hover:scale-105 transition-transform duration-150 active:scale-95">ابدأ بناء قائمتك الآن</button>
+</div>
+<!-- Mobile Menu Toggle (Simplified) -->
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main class="mt-20">
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-surface-subtle py-section-padding-mobile md:py-section-padding-desktop">
+<div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-8 order-2 lg:order-1">
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface tracking-tight">حوّل قائمة طعام مطعمك إلى <span class="text-appetite-orange">تجربة رقمية تفاعلية.</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">نحن نساعدك على التركيز على ما يهم حقاً: الطعام وضيوفك. اترك تكاليف الطباعة ومخاوف النظافة وراء ظهرك.</p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-appetite-orange text-white px-8 py-4 rounded-lg font-bold text-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">ابدأ بناء قائمتك الآن</button>
+<button class="border-2 border-appetite-orange text-appetite-orange px-8 py-4 rounded-lg font-bold text-lg hover:bg-appetite-orange/5 transition-all">شاهد العرض التجريبي</button>
+</div>
+</div>
+<div class="order-1 lg:order-2">
+<div class="relative rounded-xl overflow-hidden luxury-shadow group">
+<img alt="Modern dining scene" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjxUsdlklaKidOKE7oCqGsPJHzhRs2Z7_UgBSd7olB486tzc62Ck4itgRu42Ml1Rgq6nMoHjvP1r2LfvzhX-zaUmqYgYVDgHb-rPV9tN8AzgI67DowYnykEPcBWQ3rAzo66bLZjVJHYVWKSfquOYqgv_KXBFwc2z_niZg_e-348bfwpCUjIgjLRPKWN7iM7GlV19fQ9MxR2DK6_HgqGfldAgWFhn2ExQO04YpYWKUXXdxlteDZ1eL7H5UO1Vq6E4RMSerMt6UQ2u8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Bar -->
+<section class="bg-surface-container-lowest py-12">
+<div class="max-w-container-max mx-auto px-gutter text-center">
+<p class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-widest mb-8">موثوق به من قبل أكثر من 500 مطعم عالمي</p>
+<div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-50 grayscale">
+<div class="flex items-center gap-2 hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-default">
+<span class="material-symbols-outlined text-4xl">restaurant</span>
+<span class="font-bold text-xl">SAVOR</span>
+</div>
+<div class="flex items-center gap-2 hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-default">
+<span class="material-symbols-outlined text-4xl">local_cafe</span>
+<span class="font-bold text-xl">BREW</span>
+</div>
+<div class="flex items-center gap-2 hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-default">
+<span class="material-symbols-outlined text-4xl">dinner_dining</span>
+<span class="font-bold text-xl">BISTRO</span>
+</div>
+<div class="flex items-center gap-2 hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-default">
+<span class="material-symbols-outlined text-4xl">wine_bar</span>
+<span class="font-bold text-xl">VINE</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Grid -->
+<section class="py-section-padding-mobile md:py-section-padding-desktop">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<h2 class="font-headline-lg text-headline-lg mb-4">أدوات قوية لضيافة عصرية</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant">كل ما تحتاجه لتتجاوز القوائم الورقية وتعزز تجربة ضيوفك.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Feature 1 -->
+<div class="bg-surface-container-lowest p-10 rounded-xl luxury-shadow border border-outline-variant/10 hover:-translate-y-2 transition-transform duration-300">
+<div class="w-16 h-16 bg-hospitality-purple/10 rounded-lg flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-hospitality-purple text-3xl">qr_code_2</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4">سحر رموز QR</h3>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">© 2024 مينو جين. جميع الحقوق محفوظة.</p>
+</div>
+<!-- Feature 2 -->
+<div class="bg-surface-container-lowest p-10 rounded-xl luxury-shadow border border-outline-variant/10 hover:-translate-y-2 transition-transform duration-300">
+<div class="w-16 h-16 bg-hospitality-purple/10 rounded-lg flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-hospitality-purple text-3xl">edit_square</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4">باني المنيو البصري</h3>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">© 2024 مينو جين. جميع الحقوق محفوظة.</p>
+</div>
+<!-- Feature 3 -->
+<div class="bg-surface-container-lowest p-10 rounded-xl luxury-shadow border border-outline-variant/10 hover:-translate-y-2 transition-transform duration-300">
+<div class="w-16 h-16 bg-hospitality-purple/10 rounded-lg flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-hospitality-purple text-3xl">bolt</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4">تحديثات فورية</h3>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">© 2024 مينو جين. جميع الحقوق محفوظة.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Benefit Section (Split Screen) -->
+<section class="bg-surface-subtle overflow-hidden">
+<div class="max-w-container-max mx-auto px-gutter py-section-padding-mobile md:py-section-padding-desktop grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-6">
+<span class="text-appetite-orange font-label-bold text-label-bold uppercase tracking-widest">لماذا تختار مينو جين؟</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">عِش مستقبل تناول الطعام</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant">نحن نساعدك على التركيز على ما يهم حقاً: الطعام وضيوفك. اترك تكاليف الطباعة ومخاوف النظافة وراء ظهرك.</p>
+<div class="space-y-4 pt-4">
+<div class="flex items-start gap-4">
+<div class="mt-1 w-6 h-6 flex-shrink-0 bg-appetite-orange/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-appetite-orange text-sm" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">نظافة فائقة</h4>
+<p class="text-on-surface-variant text-body-md">تخلص من القوائم الورقية التي يتداولها مئات الأشخاص.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="mt-1 w-6 h-6 flex-shrink-0 bg-appetite-orange/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-appetite-orange text-sm" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">توفير كبير في التكاليف</h4>
+<p class="text-on-surface-variant text-body-md">وفر آلاف الريالات سنوياً من تكاليف تصميم القوائم والورق والطباعة.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="mt-1 w-6 h-6 flex-shrink-0 bg-appetite-orange/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-appetite-orange text-sm" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">تفاعل أكبر مع العملاء</h4>
+<p class="text-on-surface-variant text-body-md">الصور الغنية والقصص خلف الأطباق تزيد من متوسط قيمة الطلب.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-appetite-orange/10 rounded-2xl blur-2xl group-hover:bg-appetite-orange/20 transition-all duration-500"></div>
+<div class="relative bg-surface-container-lowest rounded-xl p-8 luxury-shadow border border-outline-variant/10">
+<!-- Simulated Menu Previewer -->
+<div class="w-full h-[500px] border-[12px] border-inverse-surface rounded-[2.5rem] overflow-hidden relative shadow-2xl">
+<div class="bg-white h-full overflow-y-auto scrollbar-hide">
+<div class="p-4 space-y-4">
+<div class="flex justify-between items-center mb-6">
+<div class="w-8 h-8 rounded-full bg-surface-dim"></div>
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<div class="space-y-4">
+<div class="aspect-video w-full rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A close-up shot of a gourmet salad bowl with fresh greens, cherry tomatoes, and poached egg. The lighting is bright and appetizing, highlighting vibrant natural colors. This modern culinary shot emphasizes fresh ingredients and professional food presentation within a clean mobile UI interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN_BPUCG9RvNdtmQ1iUA_pfJKvg0y3twmtwupIi95BEuXZcGsQUUUHOb5ccH2h1xQI_7wKs55S95LYovwJVcRZ1hhzm7M3_8jU5TZQsGKrX2jf4qDV8kbURjENAQyMLjUPFd89eIZzJ3frEFvK3bgYye57k2Bg56OZpCFT-LXX9JS8Pawd7z81ikfmlnAD2jhfz1yAB4yDFiij0x5LT8AkdpSp3FR4gZflZ4XD2TfoyI5CIFWop3iqN--6XYsUp0i6Q_7GeG6eXPI"/>
+</div>
+<h4 class="font-bold text-xl">سلطة الحصاد الموسمية</h4>
+<div class="flex justify-between items-center">
+<span class="text-appetite-orange font-bold">$18.00</span>
+<button class="bg-appetite-orange text-white px-3 py-1 rounded text-sm">إضافة</button>
+</div>
+<hr class="border-outline-variant/20"/>
+<div class="flex gap-4">
+<div class="w-20 h-20 bg-surface-dim rounded-lg flex-shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A high-quality top-down photo of an artisan pepperoni pizza on a rustic wooden board. The melted mozzarella and spicy pepperoni are captured in sharp detail. The background is a soft-focus restaurant scene, following the clean, corporate-modern aesthetic of the MenuGen brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp6dsMwQgQltv6geU6X9r-ziGt5__ubZCBnMf4fu0qM2LVo2fbGl2IAC4TKqI6uUPJB47EbaXIOTsrTLuqttmSah_VFDGVqUZCA0SCKnNX_NZkB4TeBNojQRy7DQTOb4lgwhyLKfzEkM1g2fIdELuschpLkpOTfCKYA9X8dT0MLaoJT1wfJLmMcdq-_T1uK54OCY3tH99Zezu9MxQhhmNkO1XaAk1UUXlkbM3KLtdvXbZI88mgbJe1N8307nVaas9wL1S9mPzimdI"/>
+</div>
+<div class="flex-1">
+<p class="font-bold">بيتزا الحرفيين</p>
+<p class="text-xs text-on-surface-variant">عجينة متخمرة، سلامي حار</p>
+<p class="text-appetite-orange font-bold text-sm mt-1">بيتزا الحرفيين</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-section-padding-mobile md:py-section-padding-desktop">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="bg-inverse-surface rounded-2xl p-8 md:p-16 text-center text-inverse-on-surface relative overflow-hidden group">
+<!-- Subtle background decoration -->
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-appetite-orange/10 rounded-full blur-3xl group-hover:scale-110 transition-transform duration-700"></div>
+<div class="absolute -left-20 -bottom-20 w-64 h-64 bg-secondary/10 rounded-full blur-3xl group-hover:scale-110 transition-transform duration-700"></div>
+<div class="relative z-10 space-y-8">
+<h2 class="font-headline-lg text-headline-lg md:text-5xl">مستعد للانتقال للرقمية؟ انضم لمينو جين اليوم.</h2>
+<p class="text-body-lg font-body-lg text-inverse-on-surface/80 max-w-2xl mx-auto">انضم إلى أكثر من 500 مطعم مبتكر يستخدمون مينو جين لتقديم تجربة طعام أكثر أماناً وسرعة وجاذبية.</p>
+<div class="pt-4">
+<button class="bg-appetite-orange text-white px-10 py-5 rounded-lg font-bold text-xl hover:bg-opacity-90 hover:shadow-2xl transition-all duration-300">ابدأ الآن مجاناً</button>
+<p class="mt-4 text-sm text-inverse-on-surface/60 italic">لا يلزم وجود بطاقة ائتمان. يمكنك الإلغاء في أي وقت.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/30">
+<div class="max-w-container-max mx-auto py-16 px-gutter flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="text-headline-sm font-headline-sm font-bold text-appetite-orange">مينو جين</div>
+<p class="text-body-md font-body-md text-on-surface-variant">© 2024 مينو جين. جميع الحقوق محفوظة.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8 text-label-sm font-label-sm">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">المميزات</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">الأسعار</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">سياسة الخصوصية</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">شروط الخدمة</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">اتصل بنا</a>
+</div>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-appetite-orange hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-lg">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-appetite-orange hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-lg">alternate_email</span>
+</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for scroll effects
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+                nav.classList.remove('shadow-sm');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.classList.add('shadow-sm');
+            }
+        });
+
+        // Hover effect for feature cards
+        const cards = document.querySelectorAll('.luxury-shadow');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-8px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>
